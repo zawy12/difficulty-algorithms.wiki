@@ -84,4 +84,4 @@ return uint64_t next_D = static_cast<uint64_t>(next_DD);
 ```
 Here is expected improvement over LWMA:
 
-![image](https://user-images.githubusercontent.com/18004719/39632714-dee024f0-4f83-11e8-9b99-263251c22070.png)
+![](https://user-images.githubusercontent.com/18004719/39645136-4dbaaa1e-4fa5-11e8-81bc-fe5357a7e2fa.png)
