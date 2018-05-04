@@ -21,8 +21,8 @@ if (block.GetBlockTime() > nAdjustedTime + 2 * 60 * 60);
 Use a certified D-LWMA for tracking, to assign blame to me, and to get my support. Remove "Certified" from the description if your copy does not match the SHA256.
 
 Certified version numbers are first 2 bytes of SHA256. 
-1. ```2ee5``` 
-2. ```3170```
+1. ``` ``` 
+2. ``` ```
 ```
 // config file:
 const size_t   DIFFICULTY_WINDOW_V2                          = 60 + 1;
@@ -41,11 +41,11 @@ vector<T> CD(cumulativeDifficulties);
 // In case POW change will cause delays, maybe try this:
 // if (height < fork_height + 30 ) {  return uint64_t reasonable_difficulty;    } 
 
-// SHA256 first 2 bytes: 3170
+// SHA256 first 2 bytes: ...
 // ======= Begin SHA256 on next line.====== 
 // Certified D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
-// Previous certified version was 2ee5.
+// Previous certified version was .....
 // See requirements before using this code:
 // https://github.com/zawy12/difficulty-algorithms/issues/25
 // Preliminary algo: Dgenr8
@@ -60,9 +60,10 @@ else if ( timestamps.size() < N+1 ) {     N = timestamps.size() - 1;  }
 else {  timestamps.resize(N+1); cumulative_difficulties.resize((N+1);  }
 
 // Do Dynamic method only if FTL is not dangerously large & it's not a new coin
+maxTS = TS[0]; 
 if (FTL <= 3*T && TS.size() > M+1) { 
    // Use Kyuupichan's (?) method to safely prevent negative solvetimes.
-   for (i = N-2*M; i <= N; i++) {
+   for (i = 1; i <= N; i++) {
       if (TS[i] > maxTS ) {      maxTS=TS[i];      }
       else { TS[i] = maxTS; }
    }
