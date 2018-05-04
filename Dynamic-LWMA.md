@@ -1,4 +1,4 @@
-This has not been tested on any coins yet.  Always check this page for changes before doing a commit or merge.  
+This has not been tested on any coins yet.   Always check this page for changes before doing a commit or merge.  
 [Here is the LWMA that preceded this one](https://github.com/zawy12/difficulty-algorithms/issues/3)
 
 Before using this code, make sure you have the following to prevent exploits.
