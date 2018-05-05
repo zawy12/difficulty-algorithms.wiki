@@ -45,7 +45,7 @@ vector<T> CD(cumulativeDifficulties);
 // ======= Begin SHA256 on next line.====== 
 // Certified D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
-// Previous certified version was .....
+// Previous certified version was 0000
 // See requirements before using this code:
 // https://github.com/zawy12/difficulty-algorithms/issues/25
 // Preliminary algo: Dgenr8
@@ -68,15 +68,15 @@ if (FTL <= 3*T && TS.size() > M+1) {
       else { TS[i] = maxTS; }
    }
    // If a trigger occurred within last 10 blocks do fast LWMA
-   for ( i = N-10; i <= N; i++ ) {
+   for ( i = N-5; i <= N-1; i++ ) {
        if ( TS[i] - TS[i-5]) < T  )     {    N = M;    }
    }
 }
 // Do LWMA with the N selected above
-for ( i = 1; i <= N; i++) {   L +=  ( min(10*T,TS[i] - TS[i-1]) ) * i ;    } 
+for ( i = 1; i <= N; i++) {   L +=  ( min(12*T,TS[i] - TS[i-1]) ) * i ;    } 
 double next_DD = static_cast<double>( (CD[N] - CD[0]) *T*(N+1)*0.991/L/2 );
 
-// Prevent a possibly impossible round off error
+// Prevent a possibly impossible round-off error
 If ( ceil(next_DD + 0.001) > ceil(next_DD - 0.001) ) { next_DD = ceil(next_DD + 0.003); }
 
 return uint64_t next_D = static_cast<uint64_t>(next_DD);
