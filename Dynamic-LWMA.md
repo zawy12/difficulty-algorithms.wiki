@@ -4,6 +4,8 @@ The history of this algorithm is **[here](https://github.com/zawy12/difficulty-a
 
 Discuss this algorithm **[here](https://github.com/zawy12/difficulty-algorithms/issues/25)**.
 
+I am working to improve this by making it a continuous function based on CDF of gamma distribution.
+
 Make sure you have the following to prevent exploits.
 
 - Cryptonote (Monero/Forknote/Bytecoin/Karbo/Sumo/Masari) clones must change:
@@ -71,9 +73,11 @@ if (FTL <= 3*T && TS.size() > M+1) {
       if (TS[i] > maxTS ) {   maxTS = TS[i];  }
       else { TS[i] = maxTS; }
    }
-   // If a trigger occurred within last 5+5 blocks do fast LWMA
-   for ( i = N-5; i <= N-1; i++ ) {
-      if ( TS[i] - TS[i-5]) < T )  {    N = M;    }
+   // If a trigger occurred within last 6+5 blocks do fast LWMA
+   for ( i = N-6; i <= N; i++ ) {
+      if ( TS[i] - TS[i-5]) < T )  {    
+         if ( i == N ) { return 1.25*CD[N]; }    else {  N = M;   }
+      }
    }
 }
 // Do LWMA with the N selected above
