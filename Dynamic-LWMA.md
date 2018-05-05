@@ -18,10 +18,10 @@ if (block.GetBlockTime() > nAdjustedTime + 2 * 60 * 60);
 ```
 
 ## Dynamic LWMA (aka D-LWMA)
-Use a certified D-LWMA for tracking, to assign blame to me, and to get my support. Remove "Certified" from the description if your copy does not match the SHA256.
+Please delete references to SHA256 if you make any changes.
 
-Certified version numbers are first 2 bytes of SHA256. 
-1. ``` ``` 
+Version control numbers are first 2 bytes of SHA256. 
+1. ```eebe ``` 
 2. ``` ```
 ```
 // config file:
@@ -41,11 +41,11 @@ vector<T> CD(cumulativeDifficulties);
 // In case POW change will cause delays, maybe try this:
 // if (height < fork_height + 30 ) {  return uint64_t reasonable_difficulty;    } 
 
-// SHA256 first 2 bytes: ...
+// SHA256 first 2 bytes: ae62
 // ======= Begin SHA256 on next line.====== 
-// Certified D-LWMA difficulty algorithm 
+// D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
-// Previous certified version was 0000
+// Previous version was 0000
 // See requirements before using this code:
 // https://github.com/zawy12/difficulty-algorithms/issues/25
 // Preliminary algo: Dgenr8
