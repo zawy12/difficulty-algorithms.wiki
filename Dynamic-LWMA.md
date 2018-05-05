@@ -47,7 +47,7 @@ vector<T> CD(cumulativeDifficulties);
 // if (height < fork_height + 30 ) {  return uint64_t reasonable_difficulty;    } 
 
 // SHA256 first 2 bytes: ...
-// ======= Begin SHA256 on next line.====== 
+// ======= Begin SHA256 with this line.====== 
 // D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
 // Parent version was 0000
@@ -92,7 +92,7 @@ If ( ceil(next_DD*100000 + 0.001) > ceil(next_DD*100000 - 0.001) ) {
 // Cryptonote coin bias: The following forces D >= 1 but the above does not.
 return uint64_t next_D = static_cast<uint64_t>(next_DD);
 // next_Target = sumTargets * L *2 / 0.998 / T / (N+1) / N / N;  See Bitcoin Gold code.
-// =======  End SHA256 on previous line. =======
+// =======  End SHA256 with this line. =======
 ```
 Here is the expected improvement over LWMA:
 
