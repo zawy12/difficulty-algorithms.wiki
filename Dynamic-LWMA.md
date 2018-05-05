@@ -1,7 +1,10 @@
-This has not been tested on any coins yet.   Always check this page for changes before doing a commit or merge.  
-[Here is the LWMA that preceded this one](https://github.com/zawy12/difficulty-algorithms/issues/3)
+This has not been tested on any coins yet.  Always check this page for changes before doing a commit or merge.
+ 
+The history of this algorithm is **[here](https://github.com/zawy12/difficulty-algorithms/issues/3)**.
 
-Before using this code, make sure you have the following to prevent exploits.
+Discuss this algorithm **[here](https://github.com/zawy12/difficulty-algorithms/issues/25)**.
+
+Make sure you have the following to prevent exploits.
 
 - Cryptonote (Monero/Forknote/Bytecoin/Karbo/Sumo/Masari) clones must change:
 ```
@@ -18,10 +21,10 @@ if (block.GetBlockTime() > nAdjustedTime + 2 * 60 * 60);
 ```
 
 ## Dynamic LWMA (aka D-LWMA)
-Please delete references to SHA256 if you make any changes.
+Send any changes to me for validation before testnet. I may assign a version number to it if it passes testnet (send me 200 timestamps and difficulties for 2nd validation). Old versions can be seen in this wiki's history. 
 
 Version control numbers are first 2 bytes of SHA256. 
-1. ```eebe ``` 
+1. ``` ``` 
 2. ``` ```
 ```
 // config file:
@@ -41,16 +44,17 @@ vector<T> CD(cumulativeDifficulties);
 // In case POW change will cause delays, maybe try this:
 // if (height < fork_height + 30 ) {  return uint64_t reasonable_difficulty;    } 
 
-// SHA256 first 2 bytes: ae62
+// SHA256 first 2 bytes: ...
 // ======= Begin SHA256 on next line.====== 
 // D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
-// Previous version was 0000
+// Parent version was 0000
 // See requirements before using this code:
-// https://github.com/zawy12/difficulty-algorithms/issues/25
+// https://github.com/zawy12/difficulty-algorithms/wiki/Dynamic-LWMA
 // Preliminary algo: Dgenr8
 // Support: Karbo, Masari, Sumo
-// Error discovery: IPBC, gabetron, BTC Gold, BTC Candy 
+// Error discovery: IPBC, BTC Gold, BTC Candy, Stellite 
+// Exploit discovery: gabetron
 
 M=20; N=60;
 
@@ -60,29 +64,32 @@ else if ( timestamps.size() < N+1 ) {     N = timestamps.size() - 1;  }
 else {  timestamps.resize(N+1); cumulative_difficulties.resize((N+1);  }
 
 // Do Dynamic method only if FTL is not dangerously large & it's not a new coin
-maxTS = TS[0]; 
 if (FTL <= 3*T && TS.size() > M+1) { 
    // Use Kyuupichan's (?) method to safely prevent negative solvetimes.
+   maxTS = TS[0];
    for (i = 1; i <= N; i++) {
-      if (TS[i] > maxTS ) {      maxTS=TS[i];      }
+      if (TS[i] > maxTS ) {   maxTS = TS[i];  }
       else { TS[i] = maxTS; }
    }
-   // If a trigger occurred within last 10 blocks do fast LWMA
+   // If a trigger occurred within last 5+5 blocks do fast LWMA
    for ( i = N-5; i <= N-1; i++ ) {
-       if ( TS[i] - TS[i-5]) < T  )     {    N = M;    }
+      if ( TS[i] - TS[i-5]) < T )  {    N = M;    }
    }
 }
 // Do LWMA with the N selected above
-for ( i = 1; i <= N; i++) {   L +=  ( min(12*T,TS[i] - TS[i-1]) ) * i ;    } 
-double next_DD = static_cast<double>( (CD[N] - CD[0]) *T*(N+1)*0.991/L/2 );
+for ( i = 1; i <= N; i++) {  L +=  ( min(12*T,TS[i] - TS[i-1]) ) * i ;   } 
+double next_DD = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
 
-// Prevent a possibly impossible round-off error
-If ( ceil(next_DD + 0.001) > ceil(next_DD - 0.001) ) { next_DD = ceil(next_DD + 0.003); }
+// Prevent a supposedly impossible round-off error. D must be > 0.001. 
+If ( ceil(next_DD*100000 + 0.001) > ceil(next_DD*100000 - 0.001) ) { 
+   next_DD = ceil(next_DD*100000 + 0.003)/100000; 
+}
 
+// Cryptonote coin bias: The following forces D >= 1 but the above does not.
 return uint64_t next_D = static_cast<uint64_t>(next_DD);
 // next_Target = sumTargets * L *2 / 0.998 / T / (N+1) / N / N;  See Bitcoin Gold code.
 // =======  End SHA256 on previous line. =======
 ```
-Here is expected improvement over LWMA:
+Here is the expected improvement over LWMA:
 
 ![](https://user-images.githubusercontent.com/18004719/39645136-4dbaaa1e-4fa5-11e8-81bc-fe5357a7e2fa.png)
