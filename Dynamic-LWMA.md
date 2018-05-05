@@ -76,7 +76,7 @@ if (FTL <= 3*T && TS.size() > M+1) {
    // If a trigger occurred within last 6+5 blocks do fast LWMA
    for ( i = N-6; i <= N; i++ ) {
       if ( TS[i] - TS[i-5]) < T )  {    
-         if ( i == N ) { return 1.25*CD[N]; }    else {  N = M;   }
+         if ( i == N ) { return 1.25*(CD[N]-CD[N-1]; }    else {  N = M;   }
       }
    }
 }
