@@ -82,15 +82,15 @@ if (FTL <= 3*T && TS.size() > M+1) {
 }
 // Do LWMA with the N selected above
 for ( i = 1; i <= N; i++) {  L +=  ( min(12*T,TS[i] - TS[i-1]) ) * i ;   } 
-double next_DD = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
+double next_D = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
 
 // Prevent a supposedly impossible round-off error. D must be > 0.001. 
-If ( ceil(next_DD*100000 + 0.001) > ceil(next_DD*100000 - 0.001) ) { 
-   next_DD = ceil(next_DD*100000 + 0.003)/100000; 
+If ( ceil(next_D*100000 + 0.001) > ceil(next_D*100000 - 0.001) ) { 
+   next_D = ceil(next_D*100000 + 0.003)/100000; 
 }
 
 // Cryptonote coin bias: The following forces D >= 1 but the above does not.
-return uint64_t next_D = static_cast<uint64_t>(next_DD);
+return static_cast<uint64_t>(next_D);
 // next_Target = sumTargets * L *2 / 0.998 / T / (N+1) / N / N;  See Bitcoin Gold code.
 // =======  End SHA256 with this line. =======
 ```
