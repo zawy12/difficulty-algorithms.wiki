@@ -84,6 +84,9 @@ if (FTL <= 3*T && TS.size() > M+1) {
 for ( i = 1; i <= N; i++) {  L +=  ( min(12*T,TS[i] - TS[i-1]) ) * i ;   } 
 double next_D = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
 
+// Out of skepticism that a large change is needed, limit the rise and fall of difficulty.
+next_D = max(0.75*T*(CD[N] - CD[0])/(TS[N] - TS[0]),min(next_D,1.33*T*(CD[N] - CD[0])/(TS[N] - TS[0])));
+
 // Prevent a supposedly impossible round-off error. D must be > 0.001. 
 If ( ceil(next_D*100000 + 0.001) > ceil(next_D*100000 - 0.001) ) { 
    next_D = ceil(next_D*100000 + 0.003)/100000; 
