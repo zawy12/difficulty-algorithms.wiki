@@ -81,7 +81,7 @@ if (FTL <= 3*T && TS.size() > M+1) {
    }
 }
 // Do LWMA with the N selected above
-for ( i = 1; i <= N; i++) {  L +=  ( min(12*T,TS[i] - TS[i-1]) ) * i ;   } 
+for ( i = 1; i <= N; i++) {  L +=  (TS[i] - TS[i-1]) * i ;  } 
 double next_D = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
 
 // Out of skepticism that a large change is needed, limit the rise and fall of difficulty.
