@@ -1,4 +1,6 @@
 This has not been tested on any coins yet.  Always check this page for changes before doing a commit or merge.
+
+**Do not use this algorithm.**  This is still in testing.  Using this may result in bad delays.
  
 The history of this algorithm is **[here](https://github.com/zawy12/difficulty-algorithms/issues/3)**.
 
@@ -26,7 +28,7 @@ if (block.GetBlockTime() > nAdjustedTime + 2 * 60 * 60);
 Send any changes to me for validation before testnet. I may assign a version number to it if it passes testnet (send me 200 timestamps and difficulties for 2nd validation). Old versions can be seen in this wiki's history. 
 
 Version control numbers are first 2 bytes of SHA256. 
-1. **926d**```190045f37d4d29463a40983440c9d82b098ca846ed613d52f4a039f1f2ce```
+1. 
 2. 
 ```
 // config file:
@@ -46,7 +48,7 @@ vector<T> CD(cumulativeDifficulties);
 // In case POW change will cause delays, maybe try this:
 // if (height < fork_height + 30 ) {  return uint64_t reasonable_difficulty;    } 
 
-// SHA256 first 2 bytes: 926d
+// SHA256 first 2 bytes: 
 // ======= Begin SHA256 with this line.====== 
 // D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
