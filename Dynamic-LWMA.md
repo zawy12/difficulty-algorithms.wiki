@@ -46,7 +46,7 @@ vector<T> CD(cumulativeDifficulties);
 // In case POW change will cause delays, maybe try this:
 // if (height < fork_height + 30 ) {  return uint64_t reasonable_difficulty;    } 
 
-// SHA256 first 2 bytes: ...
+// SHA256 first 2 bytes: 926d
 // ======= Begin SHA256 with this line.====== 
 // D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
