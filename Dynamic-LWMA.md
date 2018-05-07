@@ -26,8 +26,8 @@ if (block.GetBlockTime() > nAdjustedTime + 2 * 60 * 60);
 Send any changes to me for validation before testnet. I may assign a version number to it if it passes testnet (send me 200 timestamps and difficulties for 2nd validation). Old versions can be seen in this wiki's history. 
 
 Version control numbers are first 2 bytes of SHA256. 
-1. ``` ``` 
-2. ``` ```
+1. **926d**```190045f37d4d29463a40983440c9d82b098ca846ed613d52f4a039f1f2ce```
+2. 
 ```
 // config file:
 const size_t   DIFFICULTY_WINDOW_V2                          = 60 + 1;
@@ -83,9 +83,6 @@ if (FTL <= 3*T && TS.size() > M+1) {
 // Do LWMA with the N selected above
 for ( i = 1; i <= N; i++) {  L +=  (TS[i] - TS[i-1]) * i ;  } 
 double next_D = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
-
-// Out of skepticism that a large change is needed, limit the rise and fall of difficulty.
-next_D = max(0.75*T*(CD[N] - CD[0])/(TS[N] - TS[0]),min(next_D,1.33*T*(CD[N] - CD[0])/(TS[N] - TS[0])));
 
 // Prevent a supposedly impossible round-off error. D must be > 0.001. 
 If ( ceil(next_D*100000 + 0.001) > ceil(next_D*100000 - 0.001) ) { 
