@@ -86,9 +86,10 @@ if (FTL <= 3*T && TS.size() > M+1) {
 for ( i = 1; i <= N; i++) {  L +=  (TS[i] - TS[i-1]) * i ;  } 
 double next_D = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
 
-// Prevent a supposedly impossible round-off error. D must be > 0.001. 
-If ( ceil(next_D*100000 + 0.001) > ceil(next_D*100000 - 0.001) ) { 
-   next_D = ceil(next_D*100000 + 0.003)/100000; 
+// Prevent a supposedly impossible round-off error. D must be > 1. 
+// This may not provide protection for D > 1 trillion.  
+If ( ceil(next_D + 0.01) > ceil(next_D - 0.01) ) { 
+   next_D = ceil(next_D + 0.03); 
 }
 
 // Cryptonote coin bias: The following forces D >= 1 but the above does not.
