@@ -45,20 +45,14 @@ uint64_t maxTS(0), i, L(0);
 vector<T> TS(timestamps);
 vector<T> CD(cumulativeDifficulties);
 
-// In case POW change will cause delays, maybe try this:
-// if (height < fork_height + 30 ) {  return uint64_t reasonable_difficulty;    } 
+// If POW change will cause delays, try this:
+// if (height < fork_height + 61 ) {  return reasonable_difficulty;    } 
 
-// SHA256 first 2 bytes: 
-// ======= Begin SHA256 with this line.====== 
 // D-LWMA difficulty algorithm 
 // Copyright (c) 2018 Zawy
 // Parent version was 0000
 // See requirements before using this code:
 // https://github.com/zawy12/difficulty-algorithms/wiki/Dynamic-LWMA
-// Preliminary algo: Dgenr8
-// Support: Karbo, Masari, Sumo
-// Error discovery: IPBC, BTC Gold, BTC Candy, Stellite 
-// Exploit discovery: gabetron
 
 M=20; N=60;
 
@@ -77,25 +71,27 @@ if (FTL <= 3*T && TS.size() > M+1) {
    }
    // If a trigger occurred within last 6+5 blocks do fast LWMA
    for ( i = N-6; i <= N; i++ ) {
-      if ( TS[i] - TS[i-5]) < T )  {    
+      if ( TS[i] - TS[i-5]) < 1.2*T )  {    
          if ( i == N ) { return 1.25*(CD[N]-CD[N-1]; }    else {  N = M;   }
       }
    }
 }
 // Do LWMA with the N selected above
 for ( i = 1; i <= N; i++) {  L +=  (TS[i] - TS[i-1]) * i ;  } 
-double next_D = static_cast<double>( (CD[N] - CD[0])*T*(N+1)*0.991/L/2 );
 
-// Prevent a supposedly impossible round-off error. D must be > 1. 
-// This may not provide protection for D > 1 trillion.  
-If ( ceil(next_D + 0.01) > ceil(next_D - 0.01) ) { 
-   next_D = ceil(next_D + 0.03); 
-}
+next_D = (CD[N] - CD[0]) * T*(N+1)*0.991*0.5/L;
 
-// Cryptonote coin bias: The following forces D >= 1 but the above does not.
 return static_cast<uint64_t>(next_D);
+
 // next_Target = sumTargets * L *2 / 0.998 / T / (N+1) / N / N;  See Bitcoin Gold code.
 // =======  End SHA256 with this line. =======
+```
+Credits:
+```
+// Preliminary algo: Dgenr8
+// Support: Karbo, Masari, Sumo
+// Error discovery: IPBC, BTC Gold, BTC Candy, Stellite 
+// Exploit discovery: gabetron
 ```
 Here is the expected improvement over LWMA:
 
